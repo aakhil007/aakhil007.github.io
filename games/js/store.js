@@ -26,6 +26,8 @@ export const KEYS = {
     snake: 'aakhil.snake.stats',
     g2048: 'aakhil.2048.stats',
     g2048Save: 'aakhil.2048.save',
-    tetris: 'aakhil.tetris.stats'
+    tetris: 'aakhil.tetris.stats',
+    catan: 'aakhil.catan.stats',
+    catanSave: 'aakhil.catan.save'
 };
 

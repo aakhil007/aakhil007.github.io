@@ -5,6 +5,7 @@ import { TicTacToe } from './tictactoe.js';
 import { Snake } from './snake.js';
 import { G2048 } from './g2048.js';
 import { Tetris } from './tetris.js';
+import { Catan } from './catan.js';
 
 // On the standalone page, leaving the arcade returns home.
 function goHome() {
@@ -96,11 +97,23 @@ export const Games = {
             `<span class="meta">best ${tetrisStats.best || 0} · ${tetrisStats.played || 0} games</span>`;
         tetrisTile.onclick = () => this.launchTetris();
 
+        const catanStats = Store.get(KEYS.catan, { generated: 0 });
+        const catanTile = document.createElement('div');
+        catanTile.className = 'game-tile';
+        catanTile.innerHTML = `<span class="icon">🏝️</span><span class="name">Catan</span>` +
+            `<span class="meta">${catanStats.generated || 0} boards generated</span>`;
+        catanTile.setAttribute('role', 'button');
+        catanTile.tabIndex = 0;
+        catanTile.onclick = () => this.launchCatan();
+        catanTile.onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.launchCatan(); }
+        };
+
         const soon = document.createElement('div');
         soon.className = 'game-tile soon';
         soon.innerHTML = `<span class="icon">🕹️</span><span class="name">More</span><span class="meta">coming soon</span>`;
 
-        grid.append(sudokuTile, tttTile, snakeTile, g2048Tile, tetrisTile, soon);
+        grid.append(sudokuTile, tttTile, snakeTile, g2048Tile, tetrisTile, catanTile, soon);
 
         const statsLine = document.createElement('div');
         statsLine.className = 'stats-line';
@@ -138,6 +151,10 @@ export const Games = {
 
     launchTetris() {
         Tetris.mount(this.root, () => this.showArcade(this.root));
+    },
+
+    launchCatan() {
+        Catan.mount(this.root, () => this.showArcade(this.root));
     }
 };
 
